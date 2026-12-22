@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка — Летопись власти</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="title-block">
+      <div class="ornament">✦</div>
+      <h1 class="site-title" style="font-size:clamp(26px,4vw,38px)">Админка: Летопись власти</h1>
+    </div>
+  </div>
+</header>
+
+<main class="admin-wrap">
+  <div class="admin-top">
+    <a href="index.html" class="admin-link">← На сайт</a>
+    <span class="admin-note" id="adminMode">Режим: GitHub API (публикация сразу в репозиторий)</span>
+  </div>
+
+  <div class="admin-grid">
+    <aside class="admin-sidebar">
+      <label for="rulerSelect">Правитель</label>
+      <select id="rulerSelect"></select>
+
+      <div class="admin-actions">
+        <button id="saveBtn" class="btn primary">Сохранить на сайт</button>
+        <button id="exportJsBtn" class="btn">Скачать data.js</button>
+        <button id="exportJsonBtn" class="btn">Скачать JSON</button>
+        <label class="btn file-btn">Импорт JSON<input type="file" id="importInput" accept=".json" hidden></label>
+        <button id="resetBtn" class="btn danger">Сбросить черновик</button>
+        <button id="logoutBtn" class="btn danger">Выйти (забыть токен)</button>
+      </div>
+
+      <div id="status" class="status"></div>
+    </aside>
+
+    <section class="admin-editor">
+      <div class="form-row">
+        <label>ID</label>
+        <input id="f_id" readonly>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Файл портрета</label>
+          <input id="f_image">
+        </div>
+        <div class="form-row">
+          <label>Акцентный цвет (hex)</label>
+          <input id="f_color" type="color">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Годы жизни</label>
+          <input id="f_years">
+        </div>
+        <div class="form-row">
+          <label>Годы правления</label>
+          <input id="f_reign">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Имя (RU)</label>
+          <input id="f_name_ru">
+        </div>
+        <div class="form-row">
+          <label>Имя (EN)</label>
+          <input id="f_name_en">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Титул (RU)</label>
+          <input id="f_title_ru">
+        </div>
+        <div class="form-row">
+          <label>Титул (EN)</label>
+          <input id="f_title_en">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Биография (RU)</label>
+          <textarea id="f_bio_ru" rows="5"></textarea>
+        </div>
+        <div class="form-row">
+          <label>Биография (EN)</label>
+          <textarea id="f_bio_en" rows="5"></textarea>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>События (RU), по одному в строке</label>
+          <textarea id="f_events_ru" rows="5"></textarea>
+        </div>
+        <div class="form-row">
+          <label>События (EN), one per line</label>
+          <textarea id="f_events_en" rows="5"></textarea>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Цитата (RU)</label>
+          <textarea id="f_quote_ru" rows="2"></textarea>
+        </div>
+        <div class="form-row">
+          <label>Цитата (EN)</label>
+          <textarea id="f_quote_en" rows="2"></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
