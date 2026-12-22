@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Летопись власти — правители российской истории</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <img src="assets/korona.png" alt="Корона" class="preloader-crown" onerror="this.style.display='none'">
+    <div class="preloader-title">Летопись власти</div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+    <div class="preloader-percent" id="preloaderPercent">0%</div>
+    <div class="preloader-credit">made by lzvtluct</div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="ru" class="active">RU</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <div class="title-block">
+      <div class="ornament">✦</div>
+      <h1 class="site-title">
+        <span data-i18n="title1">Летопись власти:</span><br>
+        <span data-i18n="title2">правители российской истории</span>
+      </h1>
+    </div>
+  </div>
+</header>
+
+<nav class="dynasty-tabs" aria-label="Династии">
+  <button class="tab" data-dynasty="rurikids" data-i18n="tabRurikids">Рюриковичи</button>
+  <button class="tab active" data-dynasty="romanovs" data-i18n="tabRomanovs">Романовы</button>
+  <button class="tab" data-dynasty="soviet_modern" data-i18n="tabSovietModern">Советская эпоха и современность</button>
+</nav>
+
+<main class="container">
+  <div class="toolbar">
+    <div class="view-switch" role="group" aria-label="Вид">
+      <button data-view="tree" data-i18n="viewTree">Древо</button>
+      <button data-view="list" data-i18n="viewList">Список</button>
+      <button data-view="timeline" data-i18n="viewTimeline">Хронология</button>
+    </div>
+    <div class="toolbar-right">
+      <a class="era-link" id="eraVideoLink" href="#" target="_blank" rel="noopener" hidden></a>
+      <a class="era-link quiz-link" href="quiz/index.html" data-i18n="quizLink">Проверь свои знания →</a>
+      <div class="tree-zoom" id="treeZoomControls" hidden>
+        <button id="zoomOut" aria-label="Уменьшить">−</button>
+        <button id="zoomIn" aria-label="Увеличить">+</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="viewRoot" class="view-root"></section>
+</main>    <div class="toolbar-right">
+      <a class="era-link" id="eraVideoLink" href="#" target="_blank" rel="noopener" hidden></a>
+      <div class="tree-zoom" id="treeZoomControls" hidden>
+        <button id="zoomOut" aria-label="Уменьшить">−</button>
+        <button id="zoomIn" aria-label="Увеличить">+</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="viewRoot" class="view-root"></section>
+</main>
+
+<footer class="site-footer">
+  <span data-i18n="footerYear">© 2026–2027 учебный год</span> ·
+  <span data-i18n="footerAuthor">Автор: Луцикова Елизавета</span> ·
+  <span data-i18n="footerNote">Учебный исторический проект</span> ·
+  <a href="quiz/index.html" data-i18n="quizLink">Проверь свои знания</a> ·
+  <a href="admin.html" data-i18n="adminLink">Админка</a>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
