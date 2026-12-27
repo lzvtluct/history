@@ -1,6 +1,6 @@
 (function () {
   const REPO_OWNER = "lzvtluct";
-  const REPO_NAME = "history";
+  const REPO_NAME = "lzvtluct.github.io";
   const FILE_PATH = "js/data.js";
   const BRANCH = "main";
   const TOKEN_KEY = "gh_admin_token";
