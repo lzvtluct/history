@@ -2,7 +2,7 @@
   const DEFAULT_RULERS = window.RULERS || [];
   const TREE_NODES = window.TREE_NODES || [];
   const ERA_VIDEOS = window.ERA_VIDEOS || {};
-  const TIMELINE_EXTRA = window.TIMELINE_EXTRA || [];
+  const HISTORY_EVENTS = window.HISTORY_EVENTS || [];
 
   let rulers = DEFAULT_RULERS;
   try {
@@ -48,7 +48,11 @@
     bio: { ru: "Краткая биография", en: "Short biography" },
     keyEvents: { ru: "Ключевые события", en: "Key events" },
     quote: { ru: "Цитата", en: "Quote" },
-    videoLessons: { ru: "Видеоуроки", en: "Video lessons" }
+    videoLessons: { ru: "Видеоуроки", en: "Video lessons" },
+    todayTitle: { ru: "Этот день в истории", en: "This day in history" },
+    yearsAgo: { ru: "лет назад", en: "years ago" },
+    yearAgo: { ru: "год назад", en: "year ago" },
+    yearsAgoFew: { ru: "года назад", en: "years ago" }
   };
 
   function t(key) {
@@ -121,6 +125,48 @@
     } else {
       link.hidden = true;
     }
+  }
+
+  function renderTodayBlock() {
+    const block = $("#todayBlock");
+    if (!block) return;
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    const todayEvents = HISTORY_EVENTS.filter(e => e.month === m && e.day === d);
+    if (!todayEvents.length) {
+      block.hidden = true;
+      block.innerHTML = "";
+      return;
+    }
+    block.hidden = false;
+
+    function yearsWord(n) {
+      const n10 = n % 10, n100 = n % 100;
+      if (state.lang === "en") return n === 1 ? t("yearAgo") : t("yearsAgo");
+      if (n10 === 1 && n100 !== 11) return t("yearAgo");
+      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return t("yearsAgoFew");
+      return t("yearsAgo");
+    }
+
+    const cards = todayEvents.map(e => {
+      const years = now.getFullYear() - e.year;
+      const ago = years > 0 ? `${years} ${yearsWord(years)}` : "";
+      return `
+        <article class="today-card" style="--accent:var(--burgundy)">
+          <div class="today-year">${e.year}${ago ? ` · ${ago}` : ""}</div>
+          <h3>${esc(e.title[state.lang])}</h3>
+          <p>${esc(e.desc[state.lang])}</p>
+        </article>`;
+    }).join("");
+
+    block.innerHTML = `
+      <div class="today-head">
+        <div class="today-ornament">✦</div>
+        <h2 class="today-title">${t("todayTitle")}</h2>
+        <div class="today-date">${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${now.getFullYear()}</div>
+      </div>
+      <div class="today-grid">${cards}</div>`;
   }
 
   function renderList() {
@@ -245,10 +291,6 @@
       }
     });
 
-    TIMELINE_EXTRA
-      .filter(x => x.dynasty === state.dynasty)
-      .forEach(x => items.push(x));
-
     return items.sort((a, b) => a.startYear - b.startYear);
   }
 
@@ -316,6 +358,7 @@
   function renderView() {
     const zoomControls = $("#treeZoomControls");
     renderEraVideo();
+    renderTodayBlock();
 
     if (state.view === "tree") {
       const nodes = TREE_NODES.filter(n => (n.dynasty || "romanovs") === state.dynasty);
